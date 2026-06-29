@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوت‌نامه رسمی طرح چکاپ سلامت</title>
+    <!-- استفاده از فونت مدرن ساحل یا وزیر برای زیبایی متن فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px; /* ایجاد فضای سه بعدی برای انیمیشن پاکت نامه */
+        }
+
+        /* مرحله 1: انیمیشن ورود پس‌زمینه */
+        .bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./images/IMG_2277.JPG');
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            animation: fadeInBg 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 1;
+        }
+
+        @keyframes fadeInBg {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* فیلتر ملایم روی بک‌گراند برای تمرکز بیشتر روی کارت */
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.15);
+            backdrop-filter: blur(2px);
+            z-index: 2;
+        }
+
+        /* محیط اصلی تعاملی */
+        .interaction-space {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+            padding: 20px;
+        }
+
+        /* استایل و انیمیشن ورود پاکت نامه */
+        .envelope-wrapper {
+            position: absolute;
+            width: 400px;
+            height: 280px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transform: translateY(100vh) rotate(5deg);
+            opacity: 0;
+            transform-style: preserve-3d;
+            transition: transform 0.5s, opacity 0.5s;
+            /* انیمیشن ورود با تأخیر بعد از لود بک‌گراند همراه با Slight Bounce */
+            animation: slideUpEnvelope 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards;
+        }
+
+        @keyframes slideUpEnvelope {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* طراحی اجزای پاکت نامه مدرن */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-top: 140px solid #f8fafc;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            clip-path: polygon(0 0, 0% 100%, 100% 100%, 100% 0, 50% 50%);
+            z-index: 4;
+        }
+
+        /* کلیک جهت باز شدن (استیت فعال) */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 2;
+        }
+
+        /* محو شدن کامل پاکت‌نامه پس از بالا آمدن کارت */
+        .envelope-wrapper.fade-out {
+            opacity: 0;
+            transform: scale(0.8) translateY(-50px);
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        /* 🃏 مرحله 3: استایل و ساختار کارت اصلی */
+        .postal-card {
+            position: absolute;
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 30px;
+            opacity: 0;
+            transform: scale(0.9) translateY(100px);
+            pointer-events: none;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+            overflow-y: auto;
+            z-index: 10;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* اسکرول‌بار ظریف برای کارت در صفحات کوچک */
+        .postal-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        .postal-card::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* انیمیشن خروج کارت از پاکت و تثبیت در مرکز */
+        .postal-card.reveal {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* محتوای داخل کارت */
+        .card-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .org-logo {
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .hospital-hero {
+            width: 100%;
+            height: 190px;
+            object-fit: fill;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* استایل متن‌های کارت */
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .confidential-tag {
+            background-color: #fee2e2;
+            color: #dc2626;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .guest-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .salutation {
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .dates-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .date-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .date-box:hover {
+            transform: translateY(-2px);
+        }
+
+        /* تفاوت رنگی شیک برای متمایز کردن نوبت‌ها */
+        .date-box.primary-guest {
+            border-right: 4px solid #059669; /* سبز زمردی برای جنابعالی */
+        }
+
+        .date-box.spouse-guest {
+            border-right: 4px solid #0284c7; /* آبی نیلگون برای همسر */
+        }
+
+        .date-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .date-day {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .date-val {
+            font-size: 13px;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .main-text {
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        /* باکس اطلاعات زمان و مکان */
+        .info-grid {
+            background: #f8fafc;
+            border-right: 4px solid #059669;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 13.5px;
+            color: #1e293b;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+        .info-icon {
+            color: #059669;
+            margin-left: 10px;
+            margin-top: 3px;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 15px;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 12px;
+        }
+
+        .signature-title {
+            font-weight: bold;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        .signature-sub {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        /* 📱 بهینه‌سازی کاملاً ریسپانسیو */
+        @media (max-width: 600px) {
+            .envelope-wrapper {
+                width: 320px;
+                height: 220px;
+            }
+            .envelope-flap {
+                border-left-width: 160px;
+                border-right-width: 160px;
+                border-top-width: 110px;
+            }
+            .postal-card {
+                padding: 20px;
+                width: 92%;
+            }
+            .hospital-hero {
+                height: 140px;
+                object-fit:fill;
+            }
+            .dates-container {
+                grid-template-columns: 1fr; 
+                gap: 8px;
+            }
+            .main-text {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" src="./images/music.mp3" loop style="display: none;"></audio>
+    <!-- تصویر پس‌زمینه پویا -->
+    <div class="bg-container">
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- فضای تعاملی کاربر -->
+    <div class="interaction-space">
+        
+        <!-- ✉️ پاکت نامه -->
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+        </div>
+
+        <!-- 🃏 کارت دعوت رسمی داخل نامه -->
+        <div class="postal-card" id="postalCard">
+            <!-- لوگوی سازمان -->
+            <div class="card-header">
+                <img src="./images/logo.jpg" alt="لوگو سازمان امور مالیاتی کشور" class="org-logo">
+            </div>
+
+            <!-- تصویر بیمارستان -->
+            <img src="./images/hospital.PNG" alt="بیمارستان هاشمی رفسنجانی" class="hospital-hero">
+
+            <!-- اطلاعات بالای متن -->
+            <div class="card-meta">
+                <!-- <div class="guest-name">جناب آقای .............</div> -->
+                <div class="confidential-tag">محرمانه</div>
+            </div>
+       
+
+            <div class="salutation">با سلام و احترام</div>
+           
+
+            <!-- متن بدنه اصلی -->
+            <p class="main-text">
+                با در نظر گرفتن اصل "پیشگیری بهتر از درمان است" و با هماهنگی های بعمل آمده در خصوص اجرای طرح چکاپ و پایش سلامت، از جنابعالی و همسر محترم دعوت بعمل می‌آید مطابق برنامه اعلام شده به بیمارستان هاشمی رفسنجانی مراجعه فرمائید.
+                ساعت شروع طرح رأس ساعت ۷ صبح بوده و امکان پذیرش پس از ساعت ۷:۳۰ میسر نخواهد بود، لذا ضروریست رأس ساعت اعلام شده در بیمارستان فوق‌الذکر حضور یابید. نظر به محدودیت زمانی امکان تغییر زمان انجام طرح پایش تحت هیچ عنوان امکان‌پذیر نمی‌باشد.
+            </p>
+            <div class="dates-container">
+                <!-- تاریخ حضور همسر -->
+                <div class="date-box spouse-guest">
+                    <div class="date-label">تاریخ حضور همسر محترم</div>
+                    <div class="date-day">پنج‌شنبه</div>
+                    <div class="date-val">۲۵ تیر ۱۴۰۵</div>
+                </div>
+            
+                <!-- تاریخ حضور کاربر -->
+                <div class="date-box primary-guest">
+                    <div class="date-label">تاریخ حضور جنابعالی</div>
+                    <div class="date-day">جمعه</div>
+                    <div class="date-val">۲۶ تیر ۱۴۰۵</div>
+                </div>
+            </div>
+            <!-- جزئیات نوبت و آدرس -->
+            <div class="info-grid">
+                <div class="info-row">
+                    <i class="fa-regular fa-clock info-icon"></i>
+                    <div><strong>ساعت پذیرش:</strong> راس ساعت ۷ صبح</div>
+                </div>
+                <div class="info-row">
+                    <i class="fa-solid fa-phone info-icon"></i>
+                    <div><strong>تلفن‌های هماهنگی:</strong> ۰۲۱-۱۸۲۲۱۶۹۸ | ۰۹۱۲۲۹۴۹۲۶۴</div>
+                </div>
+                <div class="info-row">
+                    <i class="fa-solid fa-map-location-dot info-icon"></i>
+                    <div><strong>آدرس مراجعه:</strong> بلوار سئول، نبش چمران، بعد از درب غربی نمایشگاه، بیمارستان هاشمی رفسنجانی</div>
+                </div>
+            </div>
+
+            <!-- امضا -->
+            <div class="card-footer">
+                <div class="signature-title">اداره کل منابع انسانی و رفاه</div>
+                <div class="signature-sub">معاونت رفاهی</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ⚡ جاوا اسکریپت کنترلر انیمیشن تعاملی -->
+    <script>
+        const envelope = document.getElementById('envelope');
+        const postalCard = document.getElementById('postalCard');
+        const bgMusic = document.getElementById('bgMusic');
+
+        function playMusic() {
+            if (bgMusic) {
+                bgMusic.play().catch(err => {
+                    console.log("پخش خودکار توسط مرورگر مسدود شد؛ منتظر اولین تعامل کاربر برای پخش هستیم.");
+                });
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(playMusic, 100);
+        });
+
+        envelope.addEventListener('click', () => {
+            playMusic();
+            // ۱. باز شدن درِ پاکت نامه
+            envelope.classList.add('open');
+
+            // ۲. خروج کارت با تاخیر کوچک پس از باز شدن درِ پاکت
+            setTimeout(() => {
+                postalCard.classList.add('reveal');
+            }, 600);
+
+            // ۳. محو شدن کامل پاکت نامه برای دیده شدن کامل کارت طبق درخواست شما
+            setTimeout(() => {
+                envelope.classList.add('fade-out');
+            }, 1100);
+        });
+    </script>
+</body>
+</html>
